@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Savings Growth Calculator | Savings Studio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link rel="stylesheet" href="Styles/main.css">
+    <link rel="stylesheet" href="Styles/calculate.css">
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous">
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('.sidenav').sidenav();
+            $('.parallax').parallax();
+            $('.slider').slider({
+                indicators: false,
+                height: 500,
+                interval: 6000
+            });
+        });
+    </script>
+
+
+    <!-- Materialize CDN - CSS & JAVASCRIPT here -->
+    <!-- Compiled and minified JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+    <!-- Google Icon Font -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+</head>
+<body>
+           <!--header-->
+        <nav id="home">
+        <div class="nav-wrapper CF473D">
+            <a href="#" data-target="mobile-demo" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+            <ul class="center hide-on-med-and-down">
+                <li><a href="index.html" class="current">Home</a></li>
+                <li><a href="information.html">Oxford Hidden Gems</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="calculate.html">Budget Your Visit</a></li>
+            </ul>
+        </div>
+    </nav>
+    <ul class="sidenav" id="mobile-demo">
+        <li><a href="index.html" class="current">Home</a></li>
+        <li><a href="information.html">Oxford Hidden Gems</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="calculate.html">Budget Your Visit</a></li>
+    </ul>
+    <main class="card">
+
+        <section class="hero">
+            <div>
+                <p class="eyebrow">OXFORD HIDDEN GEMS</p>
+                <h1>Budget Calculator</h1>
+                <p class="hero-description">Planning a visit to Oxford? Check to see how much you're going to need! (Hotel not included.)</p>
+            </div>
+        </section>
+
+        <form id="savingsForm" onsubmit="calculateSavings(event)">
+            <div class="content">
+                <section aria-labelledby="detailsTitle">
+                    <h2 class="section-title" id="detailsTitle"><span class="step">1</span> Enter your budget</h2>
+
+                    <div class="form-group">
+                        <label class="field-label" for="tripBudget">Your Budget</label>
+                        <div class="input-wrap">
+                            <span class="prefix" aria-hidden="true">$</span>
+                            <input class="money-input" type="number" id="tripBudget" min="0" step="any" placeholder="100" required>
+                        </div>
+                        <p class="field-hint">Amount you plan to save every month.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <span class="field-label" id="filingLabel">Place(s) You Plan To Visit</span>
+                            <div class="segmented" role="group" aria-labelledby="filingLabel">
+                                <label><input type="radio" name="filingStatus" value="single" checked><span>Single</span></label>
+                                <label><input type="radio" name="filingStatus" value="married"><span>Married filing jointly</span></label>
+                            </div>
+                    </div>
+
+                    <button type="submit">Calculate my savings &rarr;</button>
+                </section>
+
+                <section class="result-panel" aria-labelledby="resultsTitle">
+                    <h2 class="section-title" id="resultsTitle"><span class="step">2</span> Your savings projection</h2>
+
+                    <div class="balance-box">
+                        <label class="result-label" for="finalBalance">Estimated final balance</label>
+                        <input class="result-input" type="text" id="finalBalance" readonly="" placeholder="$--" aria-label="Estimated final account balance">
+                    </div>
+
+                    <div class="result-grid">
+                        <div class="result-cell">
+                            <label class="result-label" for="totalDeposited">Total deposits</label>
+                            <input class="result-input" type="text" id="totalDeposited" readonly placeholder="$--" aria-label="Total amount deposited">
+                        </div>
+                        <div class="result-cell">
+                            <label class="result-label" for="interestEarned">Interest earned</label>
+                            <input class="result-input" type="text" id="interestEarned" readonly placeholder="$--" aria-label="Total interest earned">
+                        </div>
+                    </div>
+
+                    <p class="result-footnote"><span class="info-dot" aria-hidden="true">i</span><span>Estimates assume deposits at the end of each month and monthly compounding. Rates are hypothetical; taxes and fees are not included.</span></p>
+                </section>
+            </div>
+        </form>
+            <div class="footer">
+                <p>&copy; BLJS Co. All rights reserved.</p>
+            </div>    </main>
+
+    <!-- JavaScript remains at the bottom so the page is ready when it runs. -->
+    <script>
+    function calculateSavings(event) {
+     event.preventDefault();
+
+      // Task 1: Write Javascript code to retrieve input values using document.getElementById and parse them (parseFloat/parseInt)
+    const budget = parseFloat(document.getElementById("tripBudget").value);
+    const rate = parseFloat(document.getElementById("monthlyRate").value);
+    const months = parseFloat(document.getElementById("months").value);
+    let pnp = 40;
+    let 
+
+      // Task 2: Write Javascript code to create variables for Final Balance, Total Deposited, and Interest Earned and Perform calculations. 
+    const FinalBalance = deposit * ((1+rate) ** months - 1)/rate;
+    const TotalDeposited = deposit * months;
+    const InterestEarned = FinalBalance - TotalDeposited;
+    
+      // Task 3: Complete the following Javascript code to display calculated values in target input boxes formatted with .toFixed(2)
+    document.getElementById("totalDeposited").value = TotalDeposited.toFixed(2);
+    document.getElementById("finalBalance").value = FinalBalance.toFixed(2);
+    document.getElementById("interestEarned").value = InterestEarned.toFixed(2);
+    }
+    </script>
+</body>
+</html>
+
